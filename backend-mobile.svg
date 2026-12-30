@@ -1,0 +1,143 @@
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" width="680" height="308" viewBox="0 0 680 308" role="img" aria-labelledby="title desc">
+  <title id="title">Abhishek Jaiswal | Backend Engineer</title>
+  <desc id="desc">Python, AI and Node.js. Pulses move along circuit traces into three stacked server modules.</desc>
+  <defs>
+    <clipPath id="frame"><rect width="680" height="308" rx="24"/></clipPath>
+    <linearGradient id="bg" x2="1" y2=".2">
+      <stop stop-color="#080e20"/><stop offset="1" stop-color="#0d1c38"/>
+    </linearGradient>
+    <radialGradient id="field">
+      <stop stop-color="#167795" stop-opacity=".64"/><stop offset="1" stop-color="#173962" stop-opacity="0"/>
+    </radialGradient>
+    <linearGradient id="plate" x1="0" y1="0" x2=".8" y2=".9">
+      <stop stop-color="#4772cf"/><stop offset=".43" stop-color="#133d75"/><stop offset="1" stop-color="#172b5a"/>
+    </linearGradient>
+    <linearGradient id="cap" x2=".95" y2=".6">
+      <stop stop-color="#28bbbd"/><stop offset=".5" stop-color="#0d6686"/><stop offset="1" stop-color="#163f7a"/>
+    </linearGradient>
+    <linearGradient id="edge">
+      <stop stop-color="#195383"/><stop offset=".05" stop-color="#113968"/><stop offset=".46" stop-color="#0b234e"/>
+      <stop offset=".5" stop-color="#245586"/><stop offset=".55" stop-color="#081a38"/><stop offset=".94" stop-color="#0a2546"/><stop offset="1" stop-color="#174777"/>
+    </linearGradient>
+    <linearGradient id="rim">
+      <stop stop-color="#7aa2ff"/><stop offset=".48" stop-color="#47f4df"/><stop offset="1" stop-color="#6ba3ff"/>
+    </linearGradient>
+    <pattern id="dots" width="24" height="24" patternUnits="userSpaceOnUse">
+      <circle cx="2" cy="2" r="1.2" fill="#6a99d3" opacity=".28"/>
+    </pattern>
+    <filter id="bloom" x="-40%" y="-100%" width="180%" height="300%"><feGaussianBlur stdDeviation="6"/></filter>
+    <path id="deck" d="M-120 -6L-13 -61Q0 -68 13 -61L120 -6Q132 0 120 6L13 61Q0 68 -13 61L-120 6Q-132 0 -120 -6Z"/>
+    <g id="unit">
+      <path d="M-126 0v24q0 4 6 7l107 55q13 7 26 0l107-55q6-3 6-7V0Z" fill="url(#edge)" stroke="#3464a0" stroke-width="1.4"/>
+      <use xlink:href="#deck" fill="url(#plate)" stroke="url(#rim)" stroke-width="2"/>
+      <path d="M-116 20l101 52Q0 80 15 72L116 20" stroke="#173160" stroke-width="2" fill="none"/>
+      <g transform="matrix(1 .514 0 1 -110 22)">
+        <rect width="56" height="7" rx="3.5" fill="#04142d" stroke="#3f6d9a"/>
+        <path d="M4 3.5H37" stroke="#54efdf" stroke-width="3.5" stroke-linecap="round"/>
+        <circle class="led" cx="73" cy="3" r="3.2" fill="#67ffe5"/>
+        <circle cx="85" cy="3" r="3.2" fill="#719dff"/>
+      </g>
+      <path d="M28 63l79 -41" stroke="#438cc4" stroke-dasharray="2.6 4" stroke-width="10"/>
+    </g>
+    <linearGradient id="falloff"><stop stop-color="black"/><stop offset=".48" stop-color="black"/><stop offset=".64" stop-color="white"/></linearGradient>
+    <linearGradient id="limits" x2="0" y2="1"><stop stop-color="black"/><stop offset=".12" stop-color="white"/><stop offset=".88" stop-color="white"/><stop offset="1" stop-color="black"/></linearGradient>
+    <mask id="wash"><rect width="680" height="308" fill="url(#falloff)"/></mask>
+    <mask id="trim"><rect width="680" height="308" fill="url(#limits)"/></mask>
+    <style>
+      .signal{stroke-width:3;stroke-dasharray:16 300;stroke-dashoffset:-64}
+      .s1{stroke-dashoffset:-133}.s2{stroke-dashoffset:-25}.s3{stroke-dashoffset:-101}
+      @media (prefers-reduced-motion:no-preference){
+        .signal{animation:travel 4.5s linear infinite}
+        .s1{animation-delay:-2.8s}.s2{animation-delay:-1.3s;animation-direction:reverse}.s3{animation-delay:-3.8s;animation-direction:reverse}
+        .led{animation:blink 2.4s ease-in-out infinite}
+        @keyframes travel{from{stroke-dashoffset:32}to{stroke-dashoffset:-284}}
+        @keyframes blink{0%,32%,48%,100%{opacity:1}40%{opacity:.3}}
+      }
+    </style>
+  </defs>
+  <g clip-path="url(#frame)">
+    <rect width="680" height="308" fill="url(#bg)"/>
+    <ellipse cx="550" cy="144" rx="355" ry="260" fill="url(#field)"/>
+    <rect x="323" width="570" height="308" fill="url(#dots)"/>
+    <g mask="url(#wash)"><g mask="url(#trim)">
+    <g transform="translate(-159 29) scale(.83)">
+    <g fill="none" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M566 70h45l116 60" stroke="#4cebd3" opacity=".4"/>
+    <path class="signal s0" d="M566 70h45l116 60" stroke="#4cebd3"/>
+    <path d="M649 0v31l131 68" stroke="#48afff" opacity=".4"/>
+    <path class="signal s1" d="M649 0v31l131 68" stroke="#48afff"/>
+    <path d="M697 0v21l119 62" stroke="#3b82ff" opacity=".4"/>
+    <path d="M738 0v12l92 48" stroke="#2c7184" opacity=".4"/>
+    <path class="signal s3" d="M738 0v12l92 48" stroke="#2c7184"/>
+    <path d="M1003 0l-145 76" stroke="#62f4e2" opacity=".4"/>
+    <path class="signal s0" d="M1003 0l-145 76" stroke="#62f4e2"/>
+    <path d="M1080 14h-57l-138 72" stroke="#3783b7" opacity=".4"/>
+    <path d="M1080 58h-70l-100 52" stroke="#76d4ff" opacity=".4"/>
+    <path class="signal s2" d="M1080 58h-70l-100 52" stroke="#76d4ff"/>
+    <path d="M1080 77h-59l-110 57" stroke="#4063ad" opacity=".4"/>
+    <path class="signal s3" d="M1080 77h-59l-110 57" stroke="#4063ad"/>
+    <path d="M1080 122h-68l-130 68" stroke="#47f0c1" opacity=".4"/>
+    <path d="M1080 187h-41l-83-43" stroke="#69a8fe" opacity=".4"/>
+    <path class="signal s1" d="M1080 187h-41l-83-43" stroke="#69a8fe"/>
+    <path d="M1080 244h-67l-120-62" stroke="#4697ff" opacity=".4"/>
+    <path class="signal s2" d="M1080 244h-67l-120-62" stroke="#4697ff"/>
+    <path d="M1080 260h-73l-133-69" stroke="#3771b5" opacity=".4"/>
+    <path d="M971 308v-30l-103-54" stroke="#66ecdd" opacity=".4"/>
+    <path class="signal s0" d="M971 308v-30l-103-54" stroke="#66ecdd"/>
+    <path d="M926 308v-21l-83-43" stroke="#527bce" opacity=".4"/>
+    <path class="signal s1" d="M926 308v-21l-83-43" stroke="#527bce"/>
+    <path d="M583 308l180-94" stroke="#55a7f8" opacity=".4"/>
+    <path d="M660 308v-19l119-62" stroke="#21599d" opacity=".4"/>
+    <path class="signal s3" d="M660 308v-19l119-62" stroke="#21599d"/>
+    <path d="M699 308v-15l93-49" stroke="#8177fc" opacity=".4"/>
+    <path class="signal s0" d="M699 308v-15l93-49" stroke="#8177fc"/>
+    <path d="M544 251h55l137-71" stroke="#6487ef" opacity=".4"/>
+    <path d="M488 238h94l135-70" stroke="#51e1d6" opacity=".4"/>
+    <path class="signal s2" d="M488 238h94l135-70" stroke="#51e1d6"/>
+    <path d="M553 179h55l105-55" stroke="#347cc4" opacity=".4"/>
+    <path class="signal s3" d="M553 179h55l105-55" stroke="#347cc4"/>
+    <path d="M556 140h52l86 45" stroke="#2a6590" opacity=".4"/>
+    <path d="M592 116h49l73 38" stroke="#5590d6" opacity=".4"/>
+    <path class="signal s1" d="M592 116h49l73 38" stroke="#5590d6"/>
+    </g>
+    <g fill="#0e203c" stroke-width="1.5">
+    <circle cx="566" cy="70" r="2.4" stroke="#5684c5"/>
+    <circle cx="611" cy="70" r="3.3" stroke="#65f4dc"/>
+    <circle cx="649" cy="31" r="2.4" stroke="#5684c5"/>
+    <circle cx="1003" cy="0" r="2.4" stroke="#5684c5"/>
+    <circle cx="1010" cy="58" r="3.3" stroke="#5684c5"/>
+    <circle cx="1012" cy="122" r="2.4" stroke="#65f4dc"/>
+    <circle cx="956" cy="144" r="2.4" stroke="#5684c5"/>
+    <circle cx="1013" cy="244" r="3.3" stroke="#5684c5"/>
+    <circle cx="971" cy="278" r="2.4" stroke="#5684c5"/>
+    <circle cx="599" cy="251" r="2.4" stroke="#65f4dc"/>
+    <circle cx="582" cy="238" r="3.3" stroke="#5684c5"/>
+    <circle cx="608" cy="179" r="2.4" stroke="#5684c5"/>
+    <circle cx="641" cy="116" r="2.4" stroke="#5684c5"/>
+    <circle cx="660" cy="289" r="3.3" stroke="#65f4dc"/>
+    <circle cx="926" cy="287" r="2.4" stroke="#5684c5"/>
+    </g>
+    </g></g></g>
+    <g transform="translate(-159 29) scale(.83)">
+    <g transform="translate(820 89)">
+      <use xlink:href="#deck" y="139" fill="#04122b" opacity=".7" filter="url(#bloom)"/>
+      <use xlink:href="#unit" y="106"/>
+      <use xlink:href="#deck" y="99" fill="#2985fc" filter="url(#bloom)"/>
+      <use xlink:href="#unit" y="53"/>
+      <use xlink:href="#deck" y="46" fill="#26eedf" opacity=".8" filter="url(#bloom)"/>
+      <use xlink:href="#unit"/>
+      <use xlink:href="#deck" fill="url(#cap)" stroke="#7affe7" stroke-width="2.3"/>
+      <use xlink:href="#deck" transform="scale(.88)" fill="none" stroke="#85ffed" stroke-opacity=".42" stroke-width="1.3"/>
+      <path d="M-26 -13L-52 0l26 13M26 -13L52 0 26 13M12 -20L-12 20" fill="none" stroke="#dcfff8" stroke-width="8" stroke-linecap="round" stroke-linejoin="round"/>
+    </g>
+    </g>
+    <g font-family="Segoe UI, Arial, sans-serif">
+      <text x="36" y="58" font-size="27" font-family="Consolas, monospace" font-weight="bold" letter-spacing="2" fill="#60efd4">BACKEND ENGINEER</text>
+      <g fill="#f5f9ff" font-size="68" font-weight="700" letter-spacing="-2">
+        <text x="32" y="137">Abhishek</text>
+        <text x="32" y="207">Jaiswal</text>
+      </g>
+      <text x="36" y="266" font-size="29" font-weight="500" fill="#d9e6fc">Python · AI · Node.js</text>
+    </g>
+  </g>
+</svg>
