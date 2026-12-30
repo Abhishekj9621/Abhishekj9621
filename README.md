@@ -3,74 +3,71 @@
   <img src="./backend.svg" width="100%" alt="Abhishek Jaiswal — Backend Engineer working with Python, AI systems, and Node.js">
 </picture>
 
-## [CRAG](https://github.com/Abhishekj9621/CRAG) · When document search misses
+I build Python and Node.js services for AI applications. One of the trickiest parts of that work is deciding when it’s safe to retry.
 
-I built a LangGraph workflow that grades each passage from Qdrant before it reaches Gemini. If none of the passages answer the question, the workflow rewrites the query and searches the web.
+## Can you break my API?
 
-<a href="https://github.com/Abhishekj9621/CRAG/blob/main/graph.py">
-  <picture>
-    <source media="(max-width: 720px)" srcset="./crag-mobile.svg">
-    <img src="./crag.svg" width="100%" alt="CRAG retrieves and grades passages. Relevant passages go straight to generation. Otherwise it rewrites the query and searches the web first.">
-  </picture>
-</a>
+In this simulation, a client submits one prompt. A Python worker picks up the job and calls an AI model. **Your goal is to trigger two model calls while keeping just one job in the database.**
 
-<details>
-<summary><strong>Trace a question through both paths</strong></summary>
+<picture>
+  <source media="(max-width: 720px)" srcset="./request-mobile.svg">
+  <img src="./request.svg" width="100%" alt="One request with key orbit-42 goes through a Node.js API, a PostgreSQL jobs table and a Python worker. The worker makes one model call.">
+</picture>
 
-Imagine asking **“What does the TTL of a DNS record control?”**
-
-- **Relevant results.** A guide explains DNS caching. CRAG keeps that passage and skips web search.
-- **No relevant results.** The only passages discuss IP packet lifetimes. CRAG drops them, rewrites the query, and searches the web.
-
-The caller can inspect `web_search_triggered`, `retrieval_source`, and `num_documents_used` in the result from `run_crag()`.
-
-[Read the routing logic in graph.py →](https://github.com/Abhishekj9621/CRAG/blob/main/graph.py)
-
-</details>
-
-## Backend engineering
-
-### [Nestflow](https://github.com/Abhishekj9621/airbnb-management-system) · Calendar sync
-
-`Node.js` `TypeScript` `Prisma` `SQLite`
-
-**Should a timeout cancel a booking?** A missing event can mean a cancellation or a failed sync. I track which feeds loaded successfully before checking their bookings against the combined set of event IDs.
+**Pick a failure to reveal what happens.**
 
 <details>
-<summary><strong>Walk through a partial sync</strong></summary>
+<summary><kbd>A</kbd> &nbsp; <strong>Send two identical requests at once</strong></summary>
 
-Imagine a property with two rooms. The first calendar loads and the second times out.
+**One job, one model call.** Both requests use the same account and key. Only one insert wins. If the insert skips a row, the API reads back the existing job ID.
 
-- A booking tied to the first feed is eligible for cancellation if its ID is missing from all successfully loaded feeds.
-- A booking tied to the second feed stays in place. Its calendar never loaded, so there’s no evidence the guest cancelled.
-
-[Read syncPropertyFeeds in ical.ts →](https://github.com/Abhishekj9621/airbnb-management-system/blob/main/src/lib/ical.ts)
-
-</details>
-
-### [FlowForge](https://github.com/Abhishekj9621/flowforge-backend) · Authentication API
-
-`Python` `FastAPI` `PostgreSQL` `JWT`
-
-**What should a failed login reveal?** An unknown email and a wrong password both return the same error. The response tells the caller that login failed without revealing whether the account exists.
-
-<details>
-<summary><strong>Inspect the login response</strong></summary>
-
-For either failure, the service returns HTTP `401` with the same response body.
-
-```json
-{
-  "detail": "Invalid credentials"
-}
+```sql
+INSERT INTO jobs (
+  account_id, request_key, prompt
+) VALUES ($1, $2, $3)
+ON CONFLICT (
+  account_id, request_key
+) DO NOTHING;
 ```
 
-After a successful password check, the service uses the user ID as the token’s `sub` claim.
+A unique constraint on the account and key lets PostgreSQL settle the race. A separate check could let both requests see an empty table before either inserts a row.
 
-[Read AuthService.login in Python →](https://github.com/Abhishekj9621/flowforge-backend/blob/main/app/services/auth_service.py)
+</details>
 
+<details>
+<summary><kbd>B</kbd> &nbsp; <strong>Change the prompt and reuse the same key</strong></summary>
+
+**One job, one model call.** The API compares the new prompt with the one stored for `orbit-42`. They differ, so the retry gets an error and the original job keeps running.
+
+```http
+HTTP/1.1 409 Conflict
+Content-Type: application/json
+
+{"error": "request_key_reused"}
+```
+
+</details>
+
+<details>
+<summary><kbd>C</kbd> &nbsp; <strong>Stop the worker just after the model replies</strong></summary>
+
+**You found the gap. One job can trigger two calls.**
+
+1. The model finishes, but the worker stops before saving the answer.
+2. When the first worker’s lease expires, another worker claims the job.
+3. With no answer on record, it calls the model again.
+
+<details>
+<summary><strong>Bonus round · How would I prevent the second call?</strong></summary>
+
+I’d pass the same job ID as an idempotency key to a provider that supports it and keep retries within its deduplication window.
+
+If the provider can’t deduplicate calls, I’d check the original operation’s status before retrying. When that’s impossible, I’d mark the outcome as unknown and pause automatic retries. That trades a possible delay for a lower risk of paying twice.
+
+</details>
 </details>
 
 ---
 
-<p align="center"><a href="https://github.com/Abhishekj9621?tab=repositories"><strong>Explore all repositories →</strong></a></p>
+<p align="center"><strong>My toolkit</strong></p>
+<p align="center"><code>Python</code> &nbsp; <code>FastAPI</code> &nbsp; <code>Node.js</code> &nbsp; <code>TypeScript</code> &nbsp; <code>PostgreSQL</code> &nbsp; <code>LangGraph</code> &nbsp; <code>Qdrant</code></p>
