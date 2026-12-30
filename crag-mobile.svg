@@ -1,0 +1,61 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="620" height="398" viewBox="0 0 620 398" role="img" aria-labelledby="title desc">
+  <title id="title">CRAG retrieval and fallback paths</title>
+  <desc id="desc">Retrieve passages and grade their relevance. Pass relevant passages to the generator. If none match, rewrite the query and search the web before generating the answer.</desc>
+  <defs>
+    <pattern id="grid" width="23" height="23" patternUnits="userSpaceOnUse">
+      <circle cx="2" cy="2" r="1" fill="#719bd1" opacity=".21"/>
+    </pattern>
+    <linearGradient id="surface" x2="1" y2=".23">
+      <stop stop-color="#091124"/><stop offset="1" stop-color="#0f203b"/>
+    </linearGradient>
+    <linearGradient id="teal" x2=".2" y2="1">
+      <stop stop-color="#123e49"/><stop offset="1" stop-color="#0d2a3c"/>
+    </linearGradient>
+    <linearGradient id="blue" x2=".1" y2="1">
+      <stop stop-color="#213968"/><stop offset="1" stop-color="#152649"/>
+    </linearGradient>
+    <style>
+      text{font:600 29px "Segoe UI",Arial,sans-serif;fill:#f0f6ff}
+      .match,.miss{font:bold 22px Consolas,monospace;letter-spacing:1.3px}
+      .match{fill:#61f1d6}.miss{fill:#accaff}
+      .main{fill:url(#teal);stroke:#3bc5b5;stroke-width:1.7}
+      .alt{fill:url(#blue);stroke:#779cf6;stroke-width:1.7}
+      .wire,.glint,.icon{fill:none;stroke-linecap:round;stroke-linejoin:round}
+      .wire{stroke-width:2.8}.glint{stroke-width:5;opacity:0}.icon{stroke-width:2.5}
+      @media (prefers-reduced-motion:no-preference){
+        .glint{animation:move 3s linear infinite;stroke-dasharray:16 360}
+        .later{animation-delay:-1.5s}
+        @keyframes move{0%{stroke-dashoffset:28;opacity:0}10%,82%{opacity:1}100%{stroke-dashoffset:-348;opacity:0}}
+      }
+    </style>
+  </defs>
+  <rect width="620" height="398" rx="21" fill="url(#surface)"/>
+  <rect width="620" height="398" rx="21" fill="url(#grid)"/>
+  <g class="wire">
+    <path stroke="#43bfae" d="M259 63h87m-10-8 11 8-11 8m133 32v20q0 13-13 13H159q-13 0-13 13v129m-8-11 8 12 8-12"/>
+    <path stroke="#799ef1" d="M469 136v47m-8-10 8 11 8-11m-8 91v16m-8-9 8 10 8-10m-126 58h-72m10-8-11 8 11 8"/>
+  </g>
+  <g class="glint">
+    <path stroke="#b9fff5" d="M259 63h85M465 136H159q-13 0-13 13v123"/>
+    <path stroke="#cfdeff" class="later" d="M469 136v43M469 264v16M345 329h-63"/>
+  </g>
+  <text x="169" y="233" class="match">MATCH</text>
+  <text x="449" y="175" class="miss" text-anchor="end">NO MATCH</text>
+  <rect x="31" y="27" width="230" height="76" rx="16" class="main"/>
+  <rect x="355" y="27" width="228" height="76" rx="16" class="main"/>
+  <rect x="31" y="290" width="236" height="76" rx="16" class="main"/>
+  <rect x="355" y="195" width="228" height="66" rx="16" class="alt"/>
+  <rect x="349" y="290" width="240" height="76" rx="16" class="alt"/>
+  <g stroke="#64f5d9" class="icon">
+    <ellipse cx="76" cy="56" rx="13" ry="5"/>
+    <path d="M63 56v19c0 7 26 7 26 0V56M63 65c0 7 26 7 26 0"/>
+    <path d="M401 56h25m-25 9h17m-17 9h9m7 0 4 4 9-10"/>
+    <path d="M74 312q1 14 14 15-13 2-14 15-2-13-15-15 13-1 15-15Zm13-2v8m-4-4h8"/>
+  </g>
+  <g stroke="#9cbfff" class="icon">
+    <path d="M392 222a13 13 0 0 1 23 0m0-8v8h-8m8 12a13 13 0 0 1-23 0m0 8v-8h8"/>
+    <circle cx="381" cy="325" r="11"/><path d="M389 333l9 9"/>
+  </g>
+  <text x="107" y="75">Retrieve</text><text x="450" y="75">Grade</text><text x="104" y="338">Generate</text>
+  <text x="439" y="238">Rewrite</text><text x="410" y="338">Web search</text>
+</svg>
